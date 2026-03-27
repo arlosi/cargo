@@ -127,6 +127,7 @@ varisat = "0.2.2"
 walkdir = "2.5.0"
 windows-sys = "0.61"
 winnow = "1.0.1"
+p256 = "0.14.0"
 
 [workspace.lints.rust]
 rust_2018_idioms = "warn" # TODO: could this be removed?
@@ -234,6 +235,9 @@ unicode-ident.workspace = true
 url.workspace = true
 walkdir.workspace = true
 winnow.workspace = true
+merkletree = { path = "../merkle-experiments/merkletree"}
+dsse = { path = "../rust-tuf/dsse"}
+p256.workspace = true
 
 [target.'cfg(unix)'.dependencies]
 libc.workspace = true

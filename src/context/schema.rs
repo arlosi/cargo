@@ -768,6 +768,8 @@ pub struct RegistryConfig {
     pub secret_key_subject: Option<String>,
     /// Minimum publish age threshold for RFC 3923
     pub min_publish_age: Option<String>,
+    /// PEM-encoded public key used to verify the signed part of `config.json`
+    pub config_key: Option<String>,
     #[serde(rename = "protocol")]
     _protocol: Option<String>,
 }
@@ -786,6 +788,7 @@ pub struct GlobalRegistryConfig {
     pub secret_key_subject: Option<String>,
     /// Global default Minimum publish age threshold for RFC 3923
     pub global_min_publish_age: Option<String>,
+    pub config_key: Option<String>,
     #[serde(rename = "default")]
     _default: Option<String>,
     #[serde(rename = "global-credential-providers")]
@@ -802,6 +805,7 @@ impl GlobalRegistryConfig {
             secret_key_subject: self.secret_key_subject,
             // `min-publish-age` is per-registry config only.
             min_publish_age: None,
+            config_key: self.config_key,
             _protocol: None,
         }
     }

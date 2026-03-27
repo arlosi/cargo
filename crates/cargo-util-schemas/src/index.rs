@@ -292,6 +292,40 @@ pub struct RegistryConfig {
     /// [RFC 3139]: https://rust-lang.github.io/rfcs/3139-cargo-alternative-registry-auth.html
     #[serde(default)]
     pub auth_required: bool,
+
+    /// Optional DSSE envelope whose payload is a [`SignedConfig`].
+    ///
+    /// This is unverified data. It must be checked against a trusted key
+    /// before the payload is used.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "unstable-schema",
+        schemars(with = "Option<serde_json::Value>")
+    )]
+    pub signed: Option<dsse::DsseEnvelope>,
+}
+
+/// The payload of [`RegistryConfig::signed`].
+#[derive(Deserialize, Serialize, Debug, Clone)]
+#[serde(rename_all = "kebab-case")]
+pub struct SignedConfig {
+    /// Monotonically increasing version, used to reject rollback to an
+    /// older signed config.
+    pub version: u64,
+
+    /// RFC 3339 time after which this signed config must no longer be trusted.
+    pub expires: jiff::Timestamp,
+
+    /// Merkle root hash
+    pub root: String,
+
+    /// API endpoint for the registry. Takes precedence over [`RegistryConfig::api`].
+    pub api: Option<String>,
+}
+
+impl SignedConfig {
+    /// The DSSE `payloadType` of a [`SignedConfig`].
+    pub const PAYLOAD_TYPE: &'static str = "application/vnd.cargo.registry-config+json";
 }
 
 impl RegistryConfig {
